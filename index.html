@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>골라줘 AI - 결정 장애 해결사</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Pretendard:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Open Graph / Facebook / KakaoTalk -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pick-for-me.netlify.app/">
+    <meta property="og:title" content="골라줘 AI - 결정 장애 해결사">
+    <meta property="og:description" content="오늘 뭐 먹지? 주말에 뭐 하지? AI가 당신의 기분과 날씨에 맞춰 딱 골라드립니다! 🤖✨">
+    <meta property="og:image"
+        content="https://images.unsplash.com/photo-1546548970-71785318a17b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://pick-for-me.netlify.app/">
+    <meta property="twitter:title" content="골라줘 AI - 결정 장애 해결사">
+    <meta property="twitter:description" content="오늘 뭐 먹지? 주말에 뭐 하지? AI가 당신의 기분과 날씨에 맞춰 딱 골라드립니다! 🤖✨">
+    <meta property="twitter:image"
+        content="https://images.unsplash.com/photo-1546548970-71785318a17b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <h1 class="logo">골라줘 <span class="highlight">AI</span></h1>
+            <p class="subtitle">오늘 뭐 하지? 더 이상 고민하지 마세요.</p>
+        </header>
+
+        <section class="card input-section" id="inputSection">
+            <div class="form-group">
+                <label for="mood">지금 기분이 어때요?</label>
+                <div class="select-wrapper">
+                    <select id="mood">
+                        <option value="" disabled selected>기분을 선택해주세요</option>
+                        <option value="happy">😄 완전 신남</option>
+                        <option value="tired">🫠 지치고 피곤함</option>
+                        <option value="bored">😑 심심해 죽겠음</option>
+                        <option value="hungry">🤤 배고파 현기증 남</option>
+                        <option value="adventurous">😎 뭔가 새로운 걸 원해</option>
+                        <option value="sad">😢 우울함...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="weather">바깥 날씨는요?</label>
+                <div class="select-wrapper">
+                    <select id="weather">
+                        <option value="" disabled selected>날씨를 선택해주세요</option>
+                        <option value="sunny">☀️ 쨍쨍 맑음</option>
+                        <option value="cloudy">☁️ 흐림</option>
+                        <option value="rainy">☔ 비 옴</option>
+                        <option value="snowy">☃️ 눈 옴</option>
+                        <option value="hot">🔥 너무 더움</option>
+                        <option value="cold">🥶 너무 추움</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="people">몇 명이서 함께하나요?</label>
+                <div class="select-wrapper">
+                    <select id="people">
+                        <option value="" disabled selected>인원수를 선택해주세요</option>
+                        <option value="1">혼자야 (1인)</option>
+                        <option value="2">둘이서 (2인)</option>
+                        <option value="small_group">소수 정예 (3~4인)</option>
+                        <option value="large_group">우르르 (5인 이상)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="decideBtn" class="btn-primary">
+                <span class="btn-text">골라줘!</span>
+                <span class="btn-icon">✨</span>
+            </button>
+        </section>
+
+        <section class="card result-section hidden" id="resultSection">
+            <div class="loader hidden" id="loader">
+                <div class="spinner"></div>
+                <p>AI가 최적의 선택을 분석 중입니다...</p>
+            </div>
+
+            <div class="result-content hidden" id="resultContent">
+                <div class="result-header">
+                    <span class="badge">AI 추천 완료</span>
+                    <button class="btn-reset" id="resetBtn">다시하기</button>
+                </div>
+                <h2 class="recommendation" id="recommendationText"></h2>
+                <div class="reason-box">
+                    <span class="reason-icon">💡</span>
+                    <p class="reason-text" id="reasonText"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
